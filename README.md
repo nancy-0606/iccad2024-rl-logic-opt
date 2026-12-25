@@ -35,6 +35,10 @@ cd ..
   `cadaxxxx_final` 會自動使用本資料夾的 `.venv`；沒有的話用 PATH 上的 `python3`。
 - 編譯 ABC 需要 `gcc`、`make`、`git`。
 - 官方 testcase、library 與 cost estimator 不包含在內，請從 https://www.iccad-contest.org/2024/Problems.html 下載（cost estimator 7/29 版）。
+  下載後解壓到 `testcases/`；壓縮檔最外層是 `release/`，要去掉這一層：
+  ```bash
+  tar xzf <下載的壓縮檔>.tar.gz -C testcases --strip-components=1   # 得到 testcases/lib、netlists、cost_estimators
+  ```
 - 已訓練好的 PPO 模型在 `runs/ppo_v2b_s0/model.zip`，執行時不需要重新訓練（RL policy 為離線訓練）。
 
 ## 3. Execution Command
@@ -48,6 +52,7 @@ cd ..
                  -library testcases/lib/lib1.json \
                  -netlist testcases/netlists/design1.v -output out/design1_e1.v
 ```
+- 每個 design 有 3 個 top module 名稱（電路相同，編碼的 constraint 不同），預設只跑第一個；其他兩個要加 `--top 1` 或 `--top 2`。
 - 快速測試可以加 `--time 120`（秒）縮短時間上限。
 - 輸出前會用 ABC `cec` 驗證與原 netlist 等價；最後在標準輸出印一行 JSON（cost、驗證結果、時間）。
 
