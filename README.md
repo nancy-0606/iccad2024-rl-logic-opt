@@ -72,4 +72,4 @@ cd ..
 | `runs/ppo_v2b_s0/` | 已訓練的模型與訓練設定 |
 | `testcases/` | 放官方 testcase 的位置，見 `testcases/README.md` |
 
-第 8 組：章乃心、王渤穎、徐丞儀。
+第 8 組：章乃心（[@nancy-0606](https://github.com/nancy-0606)）、王渤穎（[@ballywang0207](https://github.com/ballywang0207)）、徐丞儀（[@JamesHsu-porcupine](https://github.com/JamesHsu-porcupine)）。
