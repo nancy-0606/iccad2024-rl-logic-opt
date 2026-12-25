@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# ICCAD 2024 CAD Contest Problem A 官方繳交執行檔入口（符合 Q12.1 / Q32 / Q47 / Q48）
+#
+# 官方呼叫格式：
+#   ./cadaxxxx_final -cost_function <cost_estimator_bin> -library <lib.json> \
+#                    -netlist <design.v> -output <design_optimized.v>
+# （亦支援額外附加 --time <秒數> 供快速驗證）
+# ==============================================================================
+set -euo pipefail
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=1
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 自動定位 ABC 執行檔（優先用目錄內建 ./abc，其次環境變數或 ~/tools/abc/abc）
+if [ -z "${ABC_BIN:-}" ]; then
+    for ac in "$ROOT/abc" "$ROOT/bin/abc" "$HOME/tools/abc/abc"; do
+        if [ -x "$ac" ]; then
+            export ABC_BIN="$ac"
+            break
+        fi
+    done
+    if [ -z "${ABC_BIN:-}" ] && command -v abc >/dev/null 2>&1; then
+        export ABC_BIN="$(command -v abc)"
+    fi
+fi
+
+# 自動定位 Python 虛擬環境
+PY=""
+for pc in "$ROOT/.venv/bin/python" "$HOME/Final_Project/ieda-rl-logic-opt-main/.venv/bin/python" "$HOME/ieda-rl-logic-opt-main/.venv/bin/python"; do
+    if [ -x "$pc" ]; then
+        PY="$pc"
+        break
+    fi
+done
+if [ -z "$PY" ]; then
+    PY="$(command -v python3)"
+fi
+
+exec "$PY" "$ROOT/scripts/run_case.py" --official "$@"

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# 官方 testcase 與 estimator（太大，各自下載，不進 git）
+testcases/*
+!testcases/.gitkeep
+!testcases/README.md
+
+# 訓練與中間產物
+runs/
+logs/
+tb_logs/
+checkpoints/
+*.zip
+tmp/
+work/
+*.blif
+*.aig
+*.genlib.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ABC 指令歷史
+abc.history

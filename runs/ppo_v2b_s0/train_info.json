@@ -1,0 +1,33 @@
+{
+ "timesteps": 50000,
+ "seconds": 1614.1,
+ "est_calls_completed_episodes": 152205,
+ "episodes": 3286,
+ "steps": 20,
+ "episode_budget": 150,
+ "seed": 0,
+ "envs": 12,
+ "designs": [
+  1,
+  2,
+  3
+ ],
+ "tops": [
+  0,
+  1,
+  2
+ ],
+ "estimators": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "v2": true,
+ "v2_cfg": {},
+ "ent_coef": 0.01
+}
