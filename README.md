@@ -52,7 +52,7 @@ cd ..
 - 輸出前會用 ABC `cec` 驗證與原 netlist 等價；最後在標準輸出印一行 JSON（cost、驗證結果、時間）。
 
 ## 4. Differences from Others' Work
-所有程式碼由本組撰寫，沒有改寫自其他作者的實作。以下第三方工具與套件都是原樣使用、未修改：
+所有程式碼由本組撰寫(AI協助)，沒有改寫自其他作者的實作。以下第三方工具與套件都是原樣使用、未修改：
 | 名稱 | 用途 | 我們做的部分 |
 |---|---|---|
 | ABC（Berkeley，berkeley-abc/abc） | 邏輯合成、technology mapping、`cec` 等價檢查 | 從 cell library 產生 genlib、串接 ABC 指令序列、解析輸出與 Verilog 讀寫 |
